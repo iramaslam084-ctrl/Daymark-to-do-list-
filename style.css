@@ -1,0 +1,378 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+    --ink: #203b36;
+    --muted: #78847e;
+    --green: #527a69;
+    --green-dark: #365b4b;
+    --paper: #fbfaf6;
+    --line: #e5e8df;
+    --soft: #f2f4ed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #e9eee8;
+    color: var(--ink);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 26px 6%;
+}
+
+.top {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: white;
+    border-radius: 10px 10px 10px 3px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+}
+
+.brand-name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.top-note {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.app {
+    width: 100%;
+    max-width: 760px;
+    margin: 58px auto 0;
+}
+
+.intro {
+    padding: 0 10px 30px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+}
+
+h1 span {
+    color: var(--green);
+    font-style: italic;
+}
+
+.description {
+    margin: 17px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.list-panel {
+    padding: 30px;
+    background: var(--paper);
+    border: 1px solid #e0e5dc;
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(48, 71, 57, 0.08);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.panel-heading .eyebrow {
+    margin-bottom: 7px;
+}
+
+h2 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.task-count {
+    min-width: 58px;
+    height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--green-dark);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.task-count small {
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.create-btn {
+    width: 100%;
+    padding: 13px 16px;
+    background: #e8eee5;
+    color: var(--green-dark);
+    border: 1px solid #dce5d9;
+    border-radius: 9px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.create-btn:hover:not(:disabled) {
+    background: #dce8dc;
+}
+
+.plus {
+    margin-right: 8px;
+    font-size: 18px;
+    vertical-align: -1px;
+}
+
+.entry-row {
+    display: flex;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+    color: var(--ink);
+}
+
+input:focus {
+    border-color: #8da998;
+    box-shadow: 0 0 0 3px rgba(82, 122, 105, 0.10);
+}
+
+input::placeholder {
+    color: #a0aaa2;
+}
+
+.add-btn {
+    padding: 0 19px;
+    border-radius: 9px;
+    background: var(--green);
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.add-btn:hover:not(:disabled) {
+    background: var(--green-dark);
+}
+
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin: 17px 0 0;
+}
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    animation: appear 0.2s ease;
+}
+
+.task-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.task-buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.edit-btn, .delete-btn {
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.edit-btn {
+    background: #e8eee5;
+    color: var(--green-dark);
+}
+
+.edit-btn:hover {
+    background: #dce8dc;
+}
+
+.delete-btn {
+    background: #f6e9e5;
+    color: #a45a4d;
+}
+
+.delete-btn:hover {
+    background: #f0d9d3;
+}
+
+.empty-state {
+    padding: 28px 10px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-icon {
+    margin-bottom: 10px;
+    color: #9bb09f;
+    font-size: 25px;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.panel-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.reset-btn {
+    padding: 8px 12px;
+    border: 1px solid #e8d8d3;
+    border-radius: 7px;
+    background: transparent;
+    color: #a45a4d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.reset-btn:hover:not(:disabled) {
+    background: #f6e9e5;
+}
+
+footer {
+    margin-top: 28px;
+    text-align: center;
+    color: #9aa59c;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    padding: 0 5px;
+    color: var(--green);
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 20px 5%;
+    }
+
+    .app {
+        margin-top: 42px;
+    }
+
+    .list-panel {
+        padding: 20px 17px;
+        border-radius: 14px;
+    }
+
+    .entry-row {
+        flex-direction: column;
+    }
+
+    .add-btn {
+        padding: 12px;
+    }
+
+    #taskList li {
+        align-items: flex-start;
+    }
+
+    .task-buttons {
+        gap: 5px;
+    }
+
+    .panel-bottom {
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daymark | To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <header class="top">
+            <div class="brand-mark">D</div>
+            <span class="brand-name">DAYMARK</span>
+            <span class="top-note">MY DAILY SPACE</span>
+        </header>
+
+        <section class="app">
+            <div class="intro">
+                <p class="eyebrow">A LITTLE ORGANIZATION</p>
+                <h1>Make room<br><span>for what matters.</span></h1>
+                <p class="description">One task at a time. Keep your day moving.</p>
+            </div>
+
+            <div class="list-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR LIST</p>
+                        <h2>Today's tasks</h2>
+                    </div>
+                    <div class="task-count"><span id="taskCount">0</span><small>tasks</small></div>
+                </div>
+
+                <button type="button" class="create-btn" id="createBtn" onclick="createList()">
+                    <span class="plus">+</span> Create my list
+                </button>
+
+                <div class="entry-row">
+                    <input type="text" id="taskInput" placeholder="What do you need to do?" disabled>
+                    <button type="button" id="addBtn" class="add-btn" onclick="addTask()" disabled>Add task</button>
+                </div>
+
+                <ul id="taskList"></ul>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">✦</div>
+                    <p id="message">Your list is waiting.<br>Start by creating it above.</p>
+                </div>
+
+                <div class="panel-bottom">
+                    <span>Small steps count.</span>
+                    <button type="button" id="resetBtn" class="reset-btn" onclick="resetList()" disabled>Reset list</button>
+                </div>
+            </div>
+
+            <footer>DAYMARK <span>•</span> KEEP YOUR DAY IN VIEW</footer>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
